@@ -121,42 +121,42 @@ func (p TxtPrinter) encodeAggregator(ctx context.Context, a *lints.Aggregator, b
 
 	first := true
 	if a.Stats.Passed > 0 {
-		builder.WriteString(fmt.Sprintf("Passed: %d", a.Stats.Passed))
+		fmt.Fprintf(builder, "Passed: %d", a.Stats.Passed)
 		first = false
 	}
 	if a.Stats.FailedCritical > 0 {
 		if !first {
 			builder.WriteString(", ")
 		}
-		builder.WriteString(fmt.Sprintf("Failed (critical): %d", a.Stats.FailedCritical))
+		fmt.Fprintf(builder, "Failed (critical): %d", a.Stats.FailedCritical)
 		first = false
 	}
 	if a.Stats.FailedWarning > 0 {
 		if !first {
 			builder.WriteString(", ")
 		}
-		builder.WriteString(fmt.Sprintf("Failed (warning): %d", a.Stats.FailedWarning))
+		fmt.Fprintf(builder, "Failed (warning): %d", a.Stats.FailedWarning)
 		first = false
 	}
 	if a.Stats.FailedInfo > 0 {
 		if !first {
 			builder.WriteString(", ")
 		}
-		builder.WriteString(fmt.Sprintf("Info: %d", a.Stats.FailedInfo))
+		fmt.Fprintf(builder, "Info: %d", a.Stats.FailedInfo)
 		first = false
 	}
 	if a.Stats.Skipped > 0 {
 		if !first {
 			builder.WriteString(", ")
 		}
-		builder.WriteString(fmt.Sprintf("Skipped: %d", a.Stats.Skipped))
+		fmt.Fprintf(builder, "Skipped: %d", a.Stats.Skipped)
 		first = false
 	}
 	if a.Stats.Aborted > 0 {
 		if !first {
 			builder.WriteString(", ")
 		}
-		builder.WriteString(fmt.Sprintf("Aborted: %d", a.Stats.Aborted))
+		fmt.Fprintf(builder, "Aborted: %d", a.Stats.Aborted)
 		first = false
 	}
 	msg = builder.String()
@@ -206,9 +206,9 @@ func (p TxtPrinter) encodeAggregator(ctx context.Context, a *lints.Aggregator, b
 		builder.WriteString(" ")
 		if r.Result() == result.Failed {
 			if r.Severity() != severity.Info {
-				builder.WriteString(fmt.Sprintf("[%s (%s)]", r.Result(), r.Severity()))
+				fmt.Fprintf(builder, "[%s (%s)]", r.Result(), r.Severity())
 			} else {
-				builder.WriteString(fmt.Sprintf("[%s]", r.Severity()))
+				fmt.Fprintf(builder, "[%s]", r.Severity())
 			}
 		}
 
