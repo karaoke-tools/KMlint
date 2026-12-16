@@ -19,9 +19,9 @@ const _Status_name = "unknown statuscompletedabortedskipped"
 var _Status_index = [...]uint8{0, 14, 23, 30, 37}
 
 func (i Status) String() string {
-	idx := int(i) - 0
-	if i < 0 || idx >= len(_Status_index)-1 {
+	if i < 0 || i > 3 {
 		return "Status(" + strconv.FormatInt(int64(i), 10) + ")"
 	}
+	idx := int64(i) - 0
 	return _Status_name[_Status_index[idx]:_Status_index[idx+1]]
 }

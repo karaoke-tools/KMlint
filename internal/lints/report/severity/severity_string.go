@@ -19,9 +19,9 @@ const _Severity_name = "unknowncriticalwarninginfo"
 var _Severity_index = [...]uint8{0, 7, 15, 22, 26}
 
 func (i Severity) String() string {
-	idx := int(i) - 0
-	if i < 0 || idx >= len(_Severity_index)-1 {
+	if i < 0 || i > 3 {
 		return "Severity(" + strconv.FormatInt(int64(i), 10) + ")"
 	}
+	idx := int64(i) - 0
 	return _Severity_name[_Severity_index[idx]:_Severity_index[idx+1]]
 }
